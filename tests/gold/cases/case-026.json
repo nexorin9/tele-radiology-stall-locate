@@ -1,0 +1,78 @@
+{
+  "case_id": "case-026",
+  "input": {
+    "events": [
+      {
+        "event_id": "C6-0",
+        "org_code": "ORG_0962",
+        "request_no": "NEG-C-06-REQ",
+        "status": "Submitted",
+        "event_time": "2026-11-21T08:00:00+08:00"
+      },
+      {
+        "event_id": "C6-1",
+        "org_code": "ORG_0962",
+        "request_no": "NEG-C-06-REQ",
+        "status": "Accepted",
+        "event_time": "2026-11-21T09:00:00+08:00"
+      },
+      {
+        "event_id": "C6-2",
+        "org_code": "ORG_0962",
+        "request_no": "NEG-C-06-REQ",
+        "status": "ImageReceived",
+        "event_time": "2026-11-21T10:00:00+08:00"
+      },
+      {
+        "event_id": "C6-3",
+        "org_code": "ORG_0962",
+        "request_no": "NEG-C-06-REQ",
+        "status": "Assigned",
+        "event_time": "2026-11-21T11:00:00+08:00"
+      },
+      {
+        "event_id": "C6-4",
+        "org_code": "ORG_0962",
+        "request_no": "NEG-C-06-REQ",
+        "status": "ReportIssued",
+        "event_time": "2026-11-21T12:00:00+08:00"
+      },
+      {
+        "event_id": "C6-5",
+        "org_code": "ORG_0962",
+        "request_no": "NEG-C-06-REQ",
+        "status": "ReportSigned",
+        "event_time": "2026-11-21T13:00:00+08:00"
+      },
+      {
+        "event_id": "C6-6",
+        "org_code": "ORG_0962",
+        "request_no": "NEG-C-06-REQ",
+        "status": "ReportReturned",
+        "event_time": "2026-11-21T14:00:00+08:00"
+      },
+      {
+        "event_id": "C6-7",
+        "org_code": "ORG_0962",
+        "request_no": "NEG-C-06-REQ",
+        "status": "ReceivedConfirmed",
+        "event_time": "2026-11-21T15:00:00+08:00"
+      }
+    ],
+    "as_of": null
+  },
+  "expected_verdict": {
+    "stall_category": null,
+    "responsible_org": null,
+    "reason_code": null
+  },
+  "expected_basis": {
+    "from_event_id": "C6-0",
+    "to_event_id": "C6-7"
+  },
+  "expected_stalled_duration": null,
+  "is_negative": true,
+  "annotator": "登记员-张",
+  "annotated_at": "2026-11-22T09:00:00+08:00",
+  "note": "负样本：已闭环，无卡点"
+}

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>远程影像报告卡点定位</title>
+    <!-- 令牌层：颜色 / 字号 / 间距 / 圆角 / 阴影 / 动效一律来自 tokens.css。
+         app.css 只写布局、组件与状态，两个文件都不出现裸色值与裸字号。 -->
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- ================= 左侧导航（每屏只有一个主角：卡点清单） ================= -->
+      <aside class="rail" aria-label="主导航">
+        <div class="rail__brand">
+          <span class="rail__mark"><svg class="icon icon-lg" aria-hidden="true"><use href="icons.svg#i-unlink"></use></svg></span>
+          <span class="rail__brand-text">
+            <strong>卡点定位</strong>
+            <small>远程影像报告</small>
+          </span>
+        </div>
+
+        <nav class="rail__nav">
+          <button class="rail__link is-active" type="button" data-view="stalls" aria-current="page">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#i-list-checks"></use></svg>
+            <span>卡点清单</span>
+            <span class="rail__badge num" id="rail-count">0</span>
+          </button>
+          <button class="rail__link" type="button" data-view="ledger">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#i-scroll-text"></use></svg>
+            <span>运行账</span>
+          </button>
+        </nav>
+
+        <div class="rail__foot">
+          <div class="rail__foot-row">
+            <svg class="icon" aria-hidden="true"><use href="icons.svg#i-bell"></use></svg>
+            <span>托盘常驻</span>
+          </div>
+          <p class="rail__hint" id="rail-next">下次巡检 —</p>
+        </div>
+      </aside>
+
+      <div class="main">
+        <!-- ================= 顶栏 ================= -->
+        <header class="topbar">
+          <div class="topbar__title">
+            <h1>远程影像报告卡点定位</h1>
+            <p>上级院影像科 · 远程诊断调度岗 · 早班全量清点，随问随到</p>
+          </div>
+          <div class="topbar__actions">
+            <button class="btn btn--secondary" id="run" type="button">
+              <svg class="icon" aria-hidden="true"><use href="icons.svg#i-refresh-cw"></use></svg>
+              运行巡检
+            </button>
+            <details class="config">
+              <summary class="config__summary">
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#i-plug"></use></svg>
+                巡检设置
+              </summary>
+              <div class="config__body">
+                <div class="field">
+                  <label for="drop">投递目录</label>
+                  <input id="drop" type="text" spellcheck="false" />
+                </div>
+                <div class="field">
+                  <label for="mapping">映射表目录</label>
+                  <input id="mapping" type="text" spellcheck="false" />
+                </div>
+                <div class="field">
+                  <label for="upstream">上级院机构码</label>
+                  <input id="upstream" type="text" spellcheck="false" />
+                </div>
+                <div class="field field--narrow">
+                  <label for="threshold">停留阈值（小时）</label>
+                  <input id="threshold" type="number" value="24" min="1" />
+                </div>
+              </div>
+            </details>
+          </div>
+        </header>
+
+        <!-- ================= 状态卡：只看数字与连接态，不与清单抢视觉 ================= -->
+        <section class="metrics" aria-label="运行状态">
+          <div class="metric-card">
+            <div class="metric-card__label"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-timer"></use></svg>触发器</div>
+            <div class="metric-card__value num" id="m-trigger">—</div>
+            <p class="metric-card__hint" id="m-trigger-hint">等待首次巡检</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card__label"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-alert-triangle"></use></svg>今日卡点</div>
+            <div class="metric-card__value num" id="m-today">—</div>
+            <p class="metric-card__hint" id="m-today-hint">判定基准 —</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card__label"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-database"></use></svg>区域平台</div>
+            <div class="metric-card__value metric-card__value--text" id="m-platform">—</div>
+            <p class="metric-card__hint" id="m-platform-hint">取数通道</p>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card__label"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-shield-check"></use></svg>模型</div>
+            <div class="metric-card__value metric-card__value--text" id="m-model">—</div>
+            <p class="metric-card__hint" id="m-model-hint">原因归因通道</p>
+          </div>
+        </section>
+
+        <!-- 降级与 disabled 自曝：与运行账同口径，给下一步动作 -->
+        <div class="alertbar" id="alertbar" hidden>
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#i-circle-alert"></use></svg>
+          <div class="alertbar__body">
+            <strong id="alert-title">提示</strong>
+            <span id="alert-text"></span>
+          </div>
+          <button class="btn btn--ghost" type="button" id="alert-action" hidden>重新启用</button>
+        </div>
+
+        <!-- ================= 视图一：卡点清单 ================= -->
+        <section class="view" id="view-stalls">
+          <div class="panel">
+            <div class="panel__head">
+              <div>
+                <h2 class="panel__title">卡点清单</h2>
+                <p class="panel__sub">一行一张远程诊断单 · 结论只是建议，勾选确认后才写回</p>
+              </div>
+              <span class="panel__count num" id="count">尚未巡检</span>
+            </div>
+
+            <div class="toolbar" role="toolbar" aria-label="清单筛选与写回">
+              <label class="search">
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#i-search"></use></svg>
+                <span class="visually-hidden">按机构码或申请单号搜索</span>
+                <input id="search" type="search" placeholder="机构码 / 申请单号" spellcheck="false" />
+              </label>
+              <label class="select">
+                <span class="visually-hidden">按卡点类目筛选</span>
+                <select id="filter-category">
+                  <option value="">全部类目</option>
+                  <option value="MISSING_LINK">状态链缺环</option>
+                  <option value="STALLED_TIMEOUT">停留超阈值</option>
+                  <option value="UNDECIDABLE">判不了</option>
+                </select>
+              </label>
+              <label class="check">
+                <input id="filter-pending" type="checkbox" />
+                <span>仅看待确认</span>
+              </label>
+              <span class="toolbar__spacer"></span>
+              <span class="toolbar__selected num" id="selected-count">已选 0 条</span>
+              <button class="btn btn--primary" type="button" id="writeback" disabled>
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#i-send"></use></svg>
+                批量写回催办单
+              </button>
+            </div>
+
+            <div class="table-scroll" id="result" aria-live="polite"></div>
+            <div class="pager" id="pager" hidden>
+              <span class="pager__info num" id="pager-info"></span>
+              <div class="pager__actions">
+                <button class="btn btn--secondary" id="page-prev" type="button">上一页</button>
+                <button class="btn btn--secondary" id="page-next" type="button">下一页</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= 视图二：运行账 ================= -->
+        <section class="view" id="view-ledger" hidden>
+          <div class="panel">
+            <div class="panel__head">
+              <div>
+                <h2 class="panel__title">运行账</h2>
+                <p class="panel__sub">为什么没跑、跑成什么样，都在这里留痕；导出前做隐私扫描</p>
+              </div>
+              <button class="btn btn--secondary" type="button" id="export-ledger">
+                <svg class="icon" aria-hidden="true"><use href="icons.svg#i-download"></use></svg>
+                导出账本
+              </button>
+            </div>
+            <div class="toolbar">
+              <label class="select">
+                <span class="visually-hidden">按日志级别筛选</span>
+                <select id="ledger-level">
+                  <option value="">全部级别</option>
+                  <option value="INFO">INFO</option>
+                  <option value="WARN">WARN</option>
+                  <option value="ERROR">ERROR</option>
+                </select>
+              </label>
+              <label class="select">
+                <span class="visually-hidden">按触发器筛选</span>
+                <select id="ledger-trigger">
+                  <option value="">全部触发器</option>
+                  <option value="早班全量巡检">早班全量巡检</option>
+                  <option value="15分钟复查">15分钟复查</option>
+                  <option value="人工点查">人工点查</option>
+                  <option value="工单写回">工单写回</option>
+                </select>
+              </label>
+              <label class="select">
+                <span class="visually-hidden">按时间窗筛选</span>
+                <select id="ledger-window">
+                  <option value="">全部时间</option>
+                  <option value="24">近 24 小时</option>
+                  <option value="168">近 7 天</option>
+                </select>
+              </label>
+              <span class="toolbar__spacer"></span>
+              <span class="panel__count num" id="ledger-count">0 条记录</span>
+            </div>
+            <div class="table-scroll table-scroll--ledger" id="ledger-result"></div>
+          </div>
+        </section>
+
+        <!-- ================= 底部运行摘要 ================= -->
+        <footer class="runbar" id="runbar">
+          <span class="runbar__item"><span class="runbar__label">上次巡检</span><span class="runbar__value" id="r-time">尚未巡检</span></span>
+          <span class="runbar__item"><span class="runbar__label">耗时</span><span class="runbar__value num" id="r-elapsed">—</span></span>
+          <span class="runbar__item"><span class="runbar__label">读入事件</span><span class="runbar__value num" id="r-events">—</span></span>
+          <span class="runbar__item"><span class="runbar__label">拒收脏行</span><span class="runbar__value num" id="r-rejected">—</span></span>
+          <span class="runbar__item"><span class="runbar__label">未映射状态词</span><span class="runbar__value num" id="r-unmapped">—</span></span>
+          <span class="runbar__item"><span class="runbar__label">未识别机构</span><span class="runbar__value num" id="r-unidentified">—</span></span>
+        </footer>
+      </div>
+    </div>
+
+    <!-- ================= 证据抽屉：从结论逐级回指到真实事件 ================= -->
+    <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+      <div class="drawer__head">
+        <div>
+          <p class="drawer__eyebrow">证据回指</p>
+          <h2 class="drawer__title" id="drawer-title">证据</h2>
+        </div>
+        <button class="btn btn--secondary btn--icon" id="drawer-close" type="button" aria-label="关闭证据抽屉">
+          <svg class="icon" aria-hidden="true"><use href="icons.svg#i-x"></use></svg>
+        </button>
+      </div>
+      <div class="drawer__body" id="drawer-body"></div>
+      <div class="drawer__foot">
+        <button class="btn btn--secondary" type="button" id="drawer-toggle">加入写回确认</button>
+        <button class="btn btn--primary" type="button" id="drawer-evidence-close">返回清单</button>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

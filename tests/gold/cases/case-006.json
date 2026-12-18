@@ -1,0 +1,36 @@
+{
+  "case_id": "case-006",
+  "input": {
+    "events": [
+      {
+        "event_id": "P6-A",
+        "org_code": "ORG_0962",
+        "request_no": "POS-06-REQ",
+        "status": "ReportIssued",
+        "event_time": "2026-11-21T08:00:00+08:00"
+      },
+      {
+        "event_id": "P6-B",
+        "org_code": "ORG_0962",
+        "request_no": "POS-06-REQ",
+        "status": "ReportReturned",
+        "event_time": "2026-11-21T10:00:00+08:00"
+      }
+    ],
+    "as_of": null
+  },
+  "expected_verdict": {
+    "stall_category": "MISSING_LINK",
+    "responsible_org": null,
+    "reason_code": "REPORT_UNSIGNED"
+  },
+  "expected_basis": {
+    "from_event_id": "P6-A",
+    "to_event_id": "P6-B"
+  },
+  "expected_stalled_duration": null,
+  "is_negative": false,
+  "annotator": "调度岗-李",
+  "annotated_at": "2026-11-22T09:00:00+08:00",
+  "note": "真实缺口：ReportIssued后直接到ReportReturned，缺ReportSigned"
+}

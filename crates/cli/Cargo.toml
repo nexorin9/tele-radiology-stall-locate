@@ -1,0 +1,18 @@
+[package]
+name = "tsr-cli"
+description = "远程影像报告卡点定位 · 巡检通道（运维与排障用 CLI）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[[bin]]
+name = "tsr-cli"
+path = "src/main.rs"
+
+[dependencies]
+tsr-core = { workspace = true }
+clap = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }

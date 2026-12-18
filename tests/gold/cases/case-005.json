@@ -1,0 +1,36 @@
+{
+  "case_id": "case-005",
+  "input": {
+    "events": [
+      {
+        "event_id": "P5-A",
+        "org_code": "ORG_0858",
+        "request_no": "POS-05-REQ",
+        "status": "Assigned",
+        "event_time": "2026-11-21T08:00:00+08:00"
+      },
+      {
+        "event_id": "P5-B",
+        "org_code": "ORG_0858",
+        "request_no": "POS-05-REQ",
+        "status": "ReportSigned",
+        "event_time": "2026-11-21T10:00:00+08:00"
+      }
+    ],
+    "as_of": null
+  },
+  "expected_verdict": {
+    "stall_category": "MISSING_LINK",
+    "responsible_org": null,
+    "reason_code": "REPORT_NOT_ISSUED"
+  },
+  "expected_basis": {
+    "from_event_id": "P5-A",
+    "to_event_id": "P5-B"
+  },
+  "expected_stalled_duration": null,
+  "is_negative": false,
+  "annotator": "登记员-张",
+  "annotated_at": "2026-11-22T09:00:00+08:00",
+  "note": "真实缺口：Assigned后直接到ReportSigned，缺ReportIssued"
+}

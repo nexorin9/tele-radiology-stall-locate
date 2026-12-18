@@ -1,0 +1,36 @@
+{
+  "case_id": "case-018",
+  "input": {
+    "events": [
+      {
+        "event_id": "T18-A",
+        "org_code": "ORG_0522",
+        "request_no": "POS-18-REQ",
+        "status": "ReportIssued",
+        "event_time": "2026-11-21T08:00:00+08:00"
+      },
+      {
+        "event_id": "T18-B",
+        "org_code": "ORG_0522",
+        "request_no": "POS-18-REQ",
+        "status": "ReportSigned",
+        "event_time": "2026-11-21T09:00:00+08:00"
+      }
+    ],
+    "as_of": "2026-11-23T12:00:00+08:00"
+  },
+  "expected_verdict": {
+    "stall_category": "STALLED_TIMEOUT",
+    "responsible_org": null,
+    "reason_code": "REPORT_NOT_RETURNED"
+  },
+  "expected_basis": {
+    "from_event_id": "T18-A",
+    "to_event_id": "T18-B"
+  },
+  "expected_stalled_duration": null,
+  "is_negative": false,
+  "annotator": "调度岗-李",
+  "annotated_at": "2026-11-22T09:00:00+08:00",
+  "note": "停留超时：停在ReportSigned超过阈值"
+}

@@ -1,0 +1,43 @@
+{
+  "case_id": "case-043",
+  "input": {
+    "events": [
+      {
+        "event_id": "S13-0",
+        "org_code": "ORG_0331",
+        "request_no": "NEG-S-13-REQ",
+        "status": "Submitted",
+        "event_time": "2026-11-21T08:00:00+08:00"
+      },
+      {
+        "event_id": "S13-1",
+        "org_code": "ORG_0331",
+        "request_no": "NEG-S-13-REQ",
+        "status": "Accepted",
+        "event_time": "2026-11-21T09:00:00+08:00"
+      },
+      {
+        "event_id": "S13-2",
+        "org_code": "ORG_0331",
+        "request_no": "NEG-S-13-REQ",
+        "status": "ImageReceived",
+        "event_time": "2026-11-21T10:00:00+08:00"
+      }
+    ],
+    "as_of": null
+  },
+  "expected_verdict": {
+    "stall_category": null,
+    "responsible_org": null,
+    "reason_code": null
+  },
+  "expected_basis": {
+    "from_event_id": "S13-0",
+    "to_event_id": "S13-2"
+  },
+  "expected_stalled_duration": null,
+  "is_negative": true,
+  "annotator": "登记员-王",
+  "annotated_at": "2026-11-22T09:00:00+08:00",
+  "note": "负样本：其实没卡，只是没到约定时限"
+}

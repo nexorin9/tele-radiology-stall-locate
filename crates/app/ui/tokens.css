@@ -1,0 +1,192 @@
+/* ===========================================================================
+   远程影像报告卡点定位 · 设计令牌（唯一真源 / single source of truth）
+   ---------------------------------------------------------------------------
+   硬约束：uis/UI_BASELINE.md
+   本文件由 Phase 3 任务 2「设计令牌与设计系统」按基线改写；生成器初稿与基线的
+   逐条覆盖见 docs/DESIGN.md「生成器初稿 → 基线覆盖」。
+
+   规则：
+   1. 颜色 / 字号 / 间距 / 圆角 / 阴影 / 动效时长一律走本文件的变量；
+      业务代码（crates/app/ui/**）不得出现裸色值、裸字号、裸间距。
+   2. Web 端字号用 rem（基线明令），本文件里的 px 只出现在注释中作等值说明。
+   3. 改这个文件即可全应用换肤；crates/app/ui/tokens.css 是构建时同步的副本，
+      不要手改（crates/app/build.rs 会在内容不一致时重新同步）。
+   4. 状态含义不靠颜色单独承载：必须同时给图标或文字（WCAG 1.4.1）。
+   =========================================================================== */
+
+:root {
+  /* ---------------------------------------------------------------------
+     1. 中性层：页面底 / 卡片 / 分隔线 / 文字四级
+     依据 UI_BASELINE §四「中性色」；页面底不用纯白，长时间看不刺眼。
+     --------------------------------------------------------------------- */
+  --color-bg: #F7F8F8;              /* 页面背景 */
+  --color-surface: #FFFFFF;         /* 卡片 / 表格底 */
+  --color-surface-subtle: #F1F3F4;  /* 次级面：表头底、骨架底、只读区 */
+  --color-border: #E3E7EA;          /* 1px 分隔线 */
+  --color-border-strong: #CDD4DA;   /* 2px 边框 / 输入框边界 */
+  --color-text: #1A1F24;            /* 主文字，不用纯黑 */
+  --color-text-muted: #5B6670;      /* 次要文字：说明、时间、来源 */
+  --color-text-placeholder: #98A2AC;/* 占位文字与禁用态文字 */
+  --color-text-inverse: #FFFFFF;    /* 深底上的文字 */
+
+  /* ---------------------------------------------------------------------
+     2. 语义四色（状态专用，不得挪作装饰）
+     danger=必须处理 / warning=待确认 / success=已闭环 / info=说明提示
+     每个语义色给三档：主色（文字与图标）、subtle（浅底）、border（描边）。
+     --------------------------------------------------------------------- */
+  --color-primary: #175CD3;         /* 主色：只用于主按钮、选中态、关键数据 */
+  --color-primary-hover: #124BB4;
+  --color-primary-active: #0F3E96;
+  --color-primary-subtle: #EFF8FF;
+  --color-primary-border: #B2DDFF;
+
+  --color-danger: #B42318;          /* 违规、失败、必须处理 */
+  --color-danger-hover: #912018;
+  --color-danger-subtle: #FEF3F2;
+  --color-danger-border: #FECDCA;
+
+  --color-warning: #B54708;         /* 待确认、临界 */
+  --color-warning-hover: #93370D;
+  --color-warning-subtle: #FFFAEB;
+  --color-warning-border: #FEDF89;
+
+  --color-success: #067647;         /* 通过、已闭环 */
+  --color-success-hover: #085D3A;
+  --color-success-subtle: #ECFDF3;
+  --color-success-border: #ABEFC6;
+
+  --color-info: #175CD3;            /* 提示、说明 */
+  --color-info-subtle: #EFF8FF;
+  --color-info-border: #B2DDFF;
+
+  /* ---------------------------------------------------------------------
+     3. 交互与状态
+     --------------------------------------------------------------------- */
+  --color-ring: #175CD3;            /* 焦点环：与相邻色对比 ≥ 3:1 */
+  --color-row-hover: #F5F7F8;       /* 表格行悬停 */
+  --color-row-selected: #EFF8FF;    /* 表格行选中（与悬停可区分） */
+  --color-disabled-bg: #EAECF0;     /* 禁用态底 */
+  --color-disabled-text: #98A2AC;   /* 禁用态文字 */
+  --color-overlay: rgba(16, 24, 40, 0.45); /* 抽屉 / 模态遮罩 */
+
+  /* 卡点类目色（与语义四色同源，取自状态语义，不新增第五种语义色） */
+  --color-stall-missing: var(--color-danger);   /* 状态链缺环 */
+  --color-stall-missing-bg: var(--color-danger-subtle);
+  --color-stall-timeout: var(--color-warning);   /* 停留超阈值 */
+  --color-stall-timeout-bg: var(--color-warning-subtle);
+  --color-stall-undecidable: var(--color-text-muted); /* 判不了（数据缺口） */
+  --color-stall-undecidable-bg: var(--color-surface-subtle);
+  --color-stall-closed: var(--color-success);    /* 已闭环 */
+  --color-stall-closed-bg: var(--color-success-subtle);
+
+  /* ---------------------------------------------------------------------
+     4. 字体：中文系统栈，不联网加载任何 webfont
+     依据 UI_BASELINE §二；Windows 落到微软雅黑，macOS 落到苹方。
+     --------------------------------------------------------------------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
+    "HarmonyOS Sans SC", "Source Han Sans SC", "Microsoft YaHei",
+    system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --font-heading: var(--font-sans);
+  --font-body: var(--font-sans);
+  --font-numeric: "tnum" 1;         /* 数值列等宽（tabular-nums） */
+
+  /* 字号阶梯：基数 14，正文不得小于 12px（基线 §二） */
+  --text-2xs: 0.6875rem;   /* 11px 辅助标记、单位 */
+  --text-xs: 0.75rem;      /* 12px 表头、辅助说明、标签 */
+  --text-sm: 0.8125rem;    /* 13px 表格正文、紧凑列表 */
+  --text-base: 0.875rem;   /* 14px 正文、表单、按钮 */
+  --text-lg: 1rem;         /* 16px 区块标题 */
+  --text-xl: 1.25rem;      /* 20px 页面内小节标题 */
+  --text-2xl: 1.625rem;    /* 26px 页面主标题 */
+  --text-3xl: 2rem;        /* 32px 概览数字 */
+
+  /* 行高：标题 1.25 / 正文 1.5 / 表格 1.35 / 数字卡片 1.1 */
+  --leading-heading: 1.25;
+  --leading-body: 1.5;
+  --leading-table: 1.35;
+  --leading-number: 1.1;
+
+  /* 字重：只用 400 / 500 / 600，700 以上中文会糊 */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* ---------------------------------------------------------------------
+     5. 间距：4 为基数，8 为主格（基线 §三）
+     --------------------------------------------------------------------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* 兼容生成器初稿的命名，值一律指向上面的基线阶梯 */
+  --space-xs: var(--space-1);
+  --space-sm: var(--space-2);
+  --space-md: var(--space-4);
+  --space-lg: var(--space-6);
+  --space-xl: var(--space-8);
+  --space-2xl: var(--space-10);
+
+  /* ---------------------------------------------------------------------
+     6. 圆角 / 阴影：卡片、浮层、模态三级
+     --------------------------------------------------------------------- */
+  --radius-xs: 4px;        /* 标签、小徽标 */
+  --radius-sm: 6px;        /* 按钮、表单控件 */
+  --radius-md: 8px;        /* 卡片、输入框 */
+  --radius-lg: 12px;       /* 抽屉、模态 */
+  --radius-full: 999px;    /* 头像、状态圆点 */
+
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06);
+  --shadow-overlay: 0 4px 12px rgba(16, 24, 40, 0.10);
+  --shadow-modal: 0 12px 32px rgba(16, 24, 40, 0.16);
+
+  /* ---------------------------------------------------------------------
+     7. 动效：四档时长（基线 §六），本产品只用在三处
+     按钮按下 120ms / 证据抽屉 240ms / 视图切换 320ms，180ms 备用。
+     --------------------------------------------------------------------- */
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 240ms;
+  --dur-4: 320ms;
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: ease-in-out;
+
+  /* ---------------------------------------------------------------------
+     8. 布局与控件尺寸（基线 §三、§五）
+     --------------------------------------------------------------------- */
+  --sidebar-width: 240px;
+  --content-max-width: 1280px;
+  --drawer-width: 480px;        /* 证据抽屉宽度（贴右缘，整高） */
+  --cell-text-max-width: 280px; /* 表格长文本列最大宽度，超出截断加 title */
+  --row-height: 44px;          /* 可点击行（每行末尾有「看 2 条事件」动作） */
+  --row-height-standard: 36px;
+  --row-height-compact: 32px;
+  --table-head-height: 40px;
+  --table-viewport-height: 520px; /* 清单区可视高度，超出在表内滚动 */
+  --control-height-sm: 32px;
+  --control-height-md: 36px;
+  --control-height-lg: 44px;
+  --icon-size-sm: 16px;        /* 行内状态图标 */
+  --icon-size-md: 20px;        /* 按钮与空态图标 */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+}
+
+/* -----------------------------------------------------------------------
+   降级：用户开启「减少动态效果」时，时长归零，只保留颜色与显隐变化。
+   依据 UI_BASELINE §六「降级：必须有 prefers-reduced-motion 块」。
+   ----------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-4: 0ms;
+  }
+}

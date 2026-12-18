@@ -1,0 +1,39 @@
+# 运行时与本机配置
+.env
+.env.*
+!.env.example
+config.local.toml
+
+# 编译产物
+target/
+dist/
+build/
+release/
+*.rlib
+*.rmeta
+
+# 运行时数据与日志
+out/
+data/
+logs/
+*.log
+*.tmp
+*.temp
+
+# 缓存
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+
+# 打包与覆盖率
+*.exe
+*.dmg
+*.app
+coverage/
+.next/
+node_modules/
+
+# round 元数据（不随产品仓库发布）
+score.json

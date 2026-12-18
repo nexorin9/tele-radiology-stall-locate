@@ -1,0 +1,36 @@
+{
+  "case_id": "case-058",
+  "input": {
+    "events": [
+      {
+        "event_id": "A5-0",
+        "org_code": "ORG_0331",
+        "request_no": "NEG-A-05-REQ",
+        "status": "Submitted",
+        "event_time": "2026-11-21T08:00:00+08:00"
+      },
+      {
+        "event_id": "A5-1",
+        "org_code": "ORG_0417",
+        "request_no": "NEG-A-05-REQ",
+        "status": "Submitted",
+        "event_time": "2026-11-21T09:00:00+08:00"
+      }
+    ],
+    "as_of": null
+  },
+  "expected_verdict": {
+    "stall_category": null,
+    "responsible_org": null,
+    "reason_code": null
+  },
+  "expected_basis": {
+    "from_event_id": "A5-0",
+    "to_event_id": "A5-1"
+  },
+  "expected_stalled_duration": null,
+  "is_negative": true,
+  "annotator": "登记员-王",
+  "annotated_at": "2026-11-22T09:00:00+08:00",
+  "note": "负样本：跨机构重复单，判不了"
+}

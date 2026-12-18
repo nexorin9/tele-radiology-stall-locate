@@ -1,0 +1,29 @@
+{
+  "case_id": "case-038",
+  "input": {
+    "events": [
+      {
+        "event_id": "S8-0",
+        "org_code": "ORG_0631",
+        "request_no": "NEG-S-08-REQ",
+        "status": "Submitted",
+        "event_time": "2026-11-21T08:00:00+08:00"
+      }
+    ],
+    "as_of": null
+  },
+  "expected_verdict": {
+    "stall_category": null,
+    "responsible_org": null,
+    "reason_code": null
+  },
+  "expected_basis": {
+    "from_event_id": "S8-0",
+    "to_event_id": "S8-0"
+  },
+  "expected_stalled_duration": null,
+  "is_negative": true,
+  "annotator": "登记员-张",
+  "annotated_at": "2026-11-22T09:00:00+08:00",
+  "note": "负样本：其实没卡，只是没到约定时限"
+}

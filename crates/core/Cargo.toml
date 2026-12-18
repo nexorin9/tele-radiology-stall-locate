@@ -1,0 +1,31 @@
+[package]
+name = "tsr-core"
+description = "远程影像报告卡点定位 · 核心库（事件装配 / 映射编译 / 状态链 / 卡点判定）"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+chrono = { workspace = true }
+sha2 = { workspace = true }
+encoding_rs = { workspace = true }
+csv = { workspace = true }
+thiserror = { workspace = true }
+rusqlite = { workspace = true }
+reqwest = { workspace = true }
+rand = { workspace = true }
+tokio = { workspace = true }
+regex = { workspace = true }
+url = { workspace = true }
+
+[[bin]]
+name = "gen_events"
+path = "src/bin/gen_events.rs"
+
+[[bin]]
+name = "bench_scale"
+path = "src/bin/bench_scale.rs"

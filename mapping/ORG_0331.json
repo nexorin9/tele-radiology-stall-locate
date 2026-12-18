@@ -1,0 +1,25 @@
+{
+  "org_code": "ORG_0331",
+  "version": 3,
+  "updated_at": "2026-11-19T10:20:00+08:00",
+  "updated_by": "成员院影像科登记员（样例）",
+  "states": {
+    "已提交": "Submitted",
+    "申请已提交": "Submitted",
+    "已受理": "Accepted",
+    "申请已受理": "Accepted",
+    "影像已到位": "ImageReceived",
+    "影像已收到": "ImageReceived",
+    "已接单": "Assigned",
+    "已安排读片": "Assigned",
+    "报告已出": "ReportIssued",
+    "已出报告": "ReportIssued",
+    "报告已签": "ReportSigned",
+    "已签名": "ReportSigned",
+    "报告已回传": "ReportReturned",
+    "已回传基层": "ReportReturned",
+    "基层已确认": "ReceivedConfirmed",
+    "已接收确认": "ReceivedConfirmed"
+  },
+  "aliases": ["0331"]
+}

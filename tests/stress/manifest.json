@@ -1,0 +1,14 @@
+{
+  "rows": 1000,
+  "orgs": 8,
+  "seed": 20261122,
+  "generator_version": "1.0",
+  "counts": {
+    "cross_org_same_no": 167,
+    "missing_link": 167,
+    "normal_closed": 167,
+    "stalled_timeout": 167,
+    "tz_missing": 166,
+    "unmapped_token": 166
+  }
+}

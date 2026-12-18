@@ -1,0 +1,57 @@
+{
+  "case_id": "case-036",
+  "input": {
+    "events": [
+      {
+        "event_id": "S6-0",
+        "org_code": "ORG_0417",
+        "request_no": "NEG-S-06-REQ",
+        "status": "Submitted",
+        "event_time": "2026-11-21T08:00:00+08:00"
+      },
+      {
+        "event_id": "S6-1",
+        "org_code": "ORG_0417",
+        "request_no": "NEG-S-06-REQ",
+        "status": "Accepted",
+        "event_time": "2026-11-21T09:00:00+08:00"
+      },
+      {
+        "event_id": "S6-2",
+        "org_code": "ORG_0417",
+        "request_no": "NEG-S-06-REQ",
+        "status": "ImageReceived",
+        "event_time": "2026-11-21T10:00:00+08:00"
+      },
+      {
+        "event_id": "S6-3",
+        "org_code": "ORG_0417",
+        "request_no": "NEG-S-06-REQ",
+        "status": "Assigned",
+        "event_time": "2026-11-21T11:00:00+08:00"
+      },
+      {
+        "event_id": "S6-4",
+        "org_code": "ORG_0417",
+        "request_no": "NEG-S-06-REQ",
+        "status": "ReportIssued",
+        "event_time": "2026-11-21T12:00:00+08:00"
+      }
+    ],
+    "as_of": null
+  },
+  "expected_verdict": {
+    "stall_category": null,
+    "responsible_org": null,
+    "reason_code": null
+  },
+  "expected_basis": {
+    "from_event_id": "S6-0",
+    "to_event_id": "S6-4"
+  },
+  "expected_stalled_duration": null,
+  "is_negative": true,
+  "annotator": "调度岗-李",
+  "annotated_at": "2026-11-22T09:00:00+08:00",
+  "note": "负样本：其实没卡，只是没到约定时限"
+}

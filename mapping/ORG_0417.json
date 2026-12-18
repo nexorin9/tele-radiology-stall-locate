@@ -1,0 +1,25 @@
+{
+  "org_code": "ORG_0417",
+  "version": 2,
+  "updated_at": "2026-11-18T16:05:00+08:00",
+  "updated_by": "成员院信息科工程师（样例）",
+  "states": {
+    "提交申请": "Submitted",
+    "已提交": "Submitted",
+    "申请已收": "Accepted",
+    "已受理": "Accepted",
+    "片子已到": "ImageReceived",
+    "影像已到位": "ImageReceived",
+    "已安排读片": "Assigned",
+    "已接单": "Assigned",
+    "报告已出": "ReportIssued",
+    "已出报告": "ReportIssued",
+    "已签发": "ReportSigned",
+    "报告已签": "ReportSigned",
+    "已回传": "ReportReturned",
+    "报告已回传": "ReportReturned",
+    "接收确认": "ReceivedConfirmed",
+    "基层已确认": "ReceivedConfirmed"
+  },
+  "aliases": ["0417"]
+}

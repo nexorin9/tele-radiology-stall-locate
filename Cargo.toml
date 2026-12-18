@@ -1,0 +1,38 @@
+[workspace]
+resolver = "2"
+members = ["crates/core", "crates/cli", "crates/app"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+license = "MIT"
+authors = ["ChaosForge"]
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", default-features = false, features = ["std", "serde", "clock"] }
+sha2 = "0.10"
+encoding_rs = "0.8"
+csv = "1"
+thiserror = "1"
+clap = { version = "4", features = ["derive"] }
+anyhow = "1"
+tsr-core = { path = "crates/core" }
+# 任务 6/18/19：本地 append-only 事件库（SQLite WAL）
+rusqlite = { version = "0.31", features = ["bundled"] }
+# 任务 10/12/34：OpenAI-compatible 模型网关与出站工单 HTTP
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+# 任务 17：合成事件流生成器的确定性随机
+rand = "0.8"
+# 任务 9/25：调度器的取消令牌与定时
+tokio = { version = "1", features = ["rt", "time", "sync", "macros"] }
+# 任务 35/39：HL7 v2 段解析与字段规范校验
+regex = "1"
+url = "2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
